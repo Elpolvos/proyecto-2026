@@ -1,0 +1,59 @@
+GUÍA DE EJECUCIÓN - APP DELIVERY LA PLAZUELA
+===========================================
+
+Esta aplicación de delivery permite a clientes ver sus pedidos y a repartidores apartar pedidos pendientes.
+
+REQUISITOS PREVIOS
+------------------
+- Docker y Docker Desktop (Recomendado)
+- Node.js (v18+) si se desea correr localmente sin Docker.
+- PostgreSQL si se desea correr localmente sin Docker.
+
+OPCIÓN 1: EJECUCIÓN CON DOCKER (RECOMENDADO)
+--------------------------------------------
+1. Abra una terminal en la carpeta raíz del proyecto.
+2. Ejecute el siguiente comando:
+   docker-compose up --build
+3. Acceda a las aplicaciones:
+   - Frontend: http://localhost:5173
+   - Backend API: http://localhost:5000
+
+OPCIÓN 2: EJECUCIÓN MANUAL (SIN DOCKER)
+---------------------------------------
+1. Configurar la Base de Datos:
+   - Cree una base de datos en PostgreSQL llamada `bdlaplazuela`.
+   - Ejecute el contenido de `schema.sql` en su base de datos para crear las tablas y datos iniciales.
+2. Configurar el Backend:
+   - Entre a la carpeta `backend`.
+   - Cree un archivo `.env` con:
+     DATABASE_URL=postgres://tu_usuario:tu_password@localhost:5432/bdlaplazuela
+     JWT_SECRET=supersecret
+   - Ejecute: `npm install`
+   - Ejecute: `npm start`
+3. Configurar el Frontend:
+   - Entre a la carpeta `frontend`.
+   - En `vite.config.js`, asegúrese de que el proxy apunte a `http://localhost:5000`.
+   - Ejecute: `npm install`
+   - Ejecute: `npm run dev`
+
+CREDENCIALES DE PRUEBA (Password para todos: password)
+----------------------
+- Cliente: laperraquechilla@gmail.com
+- Repartidor: rider@gmail.com
+
+EXTENSIONES RECOMENDADAS PARA VISUAL STUDIO CODE
+------------------------------------------------
+Para un mejor desarrollo y visualización de este proyecto, se recomienda instalar:
+
+1. ES7+ React/Redux/React-Native snippets - (dsznajder.es7-react-js-snippets)
+   Ayuda con fragmentos de código de React.
+2. Tailwind CSS IntelliSense - (bradlc.vscode-tailwindcss)
+   Autocompletado para las clases de estilo.
+3. Prettier - Code formatter - (esbenp.prettier-vscode)
+   Para mantener el código limpio y ordenado.
+4. Docker - (ms-azuretools.vscode-docker)
+   Para gestionar contenedores desde VS Code.
+5. PostgreSQL - (ms-ossdata.vscode-postgresql)
+   Para explorar la base de datos directamente.
+6. Thunder Client o Postman - (rangav.vscode-thunder-client)
+   Para probar los endpoints de la API.
