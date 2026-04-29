@@ -1,0 +1,36 @@
+INSTRUCCIONES PARA LA EJECUCIÓN DEL PROGRAMA "LA PLAZUELA"
+
+Este proyecto consta de un backend en Node.js, una base de datos PostgreSQL y una aplicación móvil en React Native (Expo).
+
+REQUISITOS PREVIOS:
+1. Visual Studio Code instalado.
+2. Docker y Docker Compose instalados.
+3. Node.js (v18 o superior) instalado localmente.
+4. Expo Go instalado en su dispositivo móvil (para probar la app móvil).
+
+PASOS PARA LA EJECUCIÓN:
+
+1. CONFIGURACIÓN DE LA BASE DE DATOS Y BACKEND:
+   - Abra una terminal en la raíz del proyecto.
+   - Ejecute el siguiente comando para levantar los servicios de base de datos y backend:
+     docker compose up -d
+   - Esto creará la base de datos "dblaplazuela" e iniciará el backend en http://localhost:5000.
+
+2. CONFIGURACIÓN DE LA APLICACIÓN MÓVIL:
+   - Abra una nueva terminal y diríjase a la carpeta 'mobile':
+     cd mobile
+   - Instale las dependencias necesarias:
+     npm install
+   - Inicie el servidor de Expo:
+     npx expo start
+   - Se abrirá una interfaz en la terminal con un código QR.
+
+3. PRUEBA EN DISPOSITIVO MÓVIL:
+   - Escanee el código QR con la aplicación Expo Go (Android) o la cámara (iOS).
+   - Asegúrese de que su teléfono y su computadora estén conectados a la misma red Wi-Fi.
+   - NOTA: En 'mobile/App.js', cambie 'localhost' por la dirección IP de su computadora en la variable API_URL para que el dispositivo móvil pueda comunicarse con el backend.
+
+NOTAS ADICIONALES:
+- El sistema cuenta con 3 roles: comprador, repartidor y administrador.
+- Para acceder al panel de administrador o repartidor, debe registrarse/iniciar sesión con un usuario que tenga dicho rol asignado en la base de datos.
+- Se han incluido validaciones de datos en el registro y acceso restringido mediante número de cédula para funciones sensibles.

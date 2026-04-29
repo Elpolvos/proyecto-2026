@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:15
+    container_name: dblaplazuela_db
+    restart: always
+    environment:
+      POSTGRES_USER: user_laplazuela
+      POSTGRES_PASSWORD: password_laplazuela
+      POSTGRES_DB: dblaplazuela
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./database:/docker-entrypoint-initdb.d
+
+  backend:
+    build: ./backend
+    container_name: laplazuela_backend
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      DATABASE_URL: postgres://user_laplazuela:password_laplazuela@db:5432/dblaplazuela
+      JWT_SECRET: supersecretkey_laplazuela
+    depends_on:
+      - db
